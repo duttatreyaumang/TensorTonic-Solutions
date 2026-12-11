@@ -6,9 +6,7 @@ def matrix_transpose(A: list) -> np.ndarray:
     """
     n = len(A)
     m = len(A[0])
-    B = [[0]*n for _ in range(m)]
+    B = np.zeros((m, n))
     for i in range(n):
-        for j in range(m):
-            B[j][i] = A[i][j]
-    B = np.asarray(B)
+            B[:, i] = A[i]
     return B
