@@ -4,12 +4,11 @@ def matrix_transpose(A: list) -> np.ndarray:
     """
     Returns the transposed matrix as a NumPy array.
     """
-    n, m = len(A), len(A[0])
-    r, c = np.arange(n), np.arange(m)
-    r = r.reshape(n, 1)
-    
-    A = np.asarray(A)
-    B = np.zeros((m, n))
-
-    B[c, r] = A[r, c]
+    n = len(A)
+    m = len(A[0])
+    B = [[0]*n for _ in range(m)]
+    for i in range(n):
+        for j in range(m):
+            B[j][i] = A[i][j]
+    B = np.asarray(B)
     return B
